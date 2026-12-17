@@ -1,0 +1,62 @@
+{% if settings.show_promo_banner and settings.promo_title != blank %}
+  <section class="py-4" data-reveal>
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="obsidian-card promo-shimmer spotlight-surface relative overflow-hidden rounded-3xl border border-price/40 px-6 py-5 sm:px-8 sm:py-6">
+        <div
+          class="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full opacity-35 blur-3xl"
+          style="background: radial-gradient(circle, var(--color-price), transparent 70%);"
+          aria-hidden="true"
+        ></div>
+        <div class="relative z-10 flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
+          <div class="flex flex-col gap-1.5 max-w-2xl">
+            {% if settings.promo_badge != blank %}
+              <span class="inline-flex w-fit items-center gap-1.5 rounded-full border border-price/40 bg-price/15 px-3 py-0.5 text-[10px] font-bold tracking-widest text-price uppercase">
+                <span class="size-1.5 rounded-full bg-price"></span>
+                {{ settings.promo_badge }}
+              </span>
+            {% endif %}
+            <h2 class="text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+              {{ settings.promo_title }}
+            </h2>
+            {% if settings.promo_text != blank %}
+              <p class="text-sm text-white/60">
+                {{ settings.promo_text }}
+              </p>
+            {% endif %}
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            {% if settings.promo_code != blank %}
+              <button
+                type="button"
+                data-copy-code="{{ settings.promo_code }}"
+                class="btn-ghost group flex cursor-pointer items-center gap-2.5 rounded-2xl border-dashed border-price/50 bg-black/55 px-4 py-3 font-mono text-sm font-bold text-price transition-colors hover:bg-price/10"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-price/80" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span>{{ settings.promo_code }}</span>
+                <span data-copy-label class="rounded-md bg-price/15 px-2 py-0.5 text-[10px] font-sans font-semibold text-price uppercase">
+                  Copy
+                </span>
+              </button>
+            {% endif %}
+
+            {% if settings.promo_cta_text != blank %}
+              <a
+                href="{{ settings.promo_cta_link | default: '/#products' }}"
+                class="btn-lime inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-bold"
+              >
+                <span>{{ settings.promo_cta_text }}</span>
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd"/>
+                </svg>
+              </a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endif %}

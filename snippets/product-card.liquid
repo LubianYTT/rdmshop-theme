@@ -1,0 +1,61 @@
+{%- comment -%}
+  Product card. Caller passes `product: product`, and `hidden: true` for initially filtered cards.
+  Fields: name, urlSlug, description, firstImageUrl, lowestVariantPrice.
+{%- endcomment -%}
+{%- assign clean_desc = product.description | markdown | strip_html | squish -%}
+<a
+  href="/products/{{ product.urlSlug }}"
+  data-product-card
+  data-product-name="{{ product.name }}"
+  data-product-desc="{{ clean_desc | truncate: 160 }}"
+  class="obsidian-card spotlight-surface group flex h-full cursor-pointer flex-col rounded-3xl overflow-hidden hover:-translate-y-1"
+>
+  <div class="relative m-2.5 aspect-[16/10] shrink-0 overflow-hidden rounded-2xl border border-white/8 bg-well">
+    {% if product.firstImageUrl %}
+      {{ product.firstImageUrl | image_tag: alt: product.name, class: 'size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105', widths: '320, 480, 600, 900, 1200', sizes: '(min-width: 1536px) 380px, (min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw', lazy: hidden }}
+    {% else %}
+      {% render 'product-placeholder' %}
+    {% endif %}
+    <div
+      class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-60"
+      aria-hidden="true"
+    ></div>
+    <div class="pointer-events-none absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-black/65 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-white/85 uppercase backdrop-blur-md transition-colors group-hover:border-price/45 group-hover:text-price">
+      <span class="size-1.5 rounded-full bg-price"></span>
+      Instant
+    </div>
+  </div>
+
+  <div class="relative z-10 flex flex-1 flex-col justify-between px-5 pt-2 pb-5">
+    <div>
+      <h3 class="text-base font-semibold tracking-tight text-white transition-colors duration-200 group-hover:text-price truncate">
+        {{ product.name }}
+      </h3>
+      {% if clean_desc != blank %}
+        <p class="mt-1.5 text-xs leading-relaxed text-white/50 line-clamp-2">
+          {{ clean_desc | truncate: 95 }}
+        </p>
+      {% endif %}
+    </div>
+
+    <div class="mt-5 flex items-center justify-between gap-3 border-t border-white/8 pt-4">
+      <div class="min-w-0">
+        {% if product.lowestVariantPrice %}
+          <span class="block text-[10px] font-medium tracking-wider text-white/40 uppercase">Starting from</span>
+          <span class="font-mono text-lg font-bold text-price">
+            {{- product.lowestVariantPrice | money -}}
+          </span>
+        {% else %}
+          <span class="text-xs font-medium text-white/60">View product</span>
+        {% endif %}
+      </div>
+
+      <span class="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-white/10 bg-white/6 px-3.5 py-2 text-xs font-semibold text-white transition-all duration-200 group-hover:border-price group-hover:bg-price group-hover:text-[#050805] group-hover:shadow-[0_0_20px_-4px_var(--color-price)]">
+        <span>Buy</span>
+        <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" class="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
+          <path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd"/>
+        </svg>
+      </span>
+    </div>
+  </div>
+</a>

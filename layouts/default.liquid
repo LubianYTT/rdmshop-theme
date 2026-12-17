@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" style="--color-price: {{ settings.accent_color | default: '#76ff03' }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% render 'seo-head', store: store, product: product %}
+    <meta name="theme-color" content="#040604">
+    {%- if settings.brand_logo %}
+    <link rel="icon" href="{{ settings.brand_logo | image_url: width: 64 }}">
+    {%- elsif store.logoImageUrl %}
+    <link rel="icon" href="{{ store.logoImageUrl | image_url: width: 64 }}">
+    {%- else %}
+    <link rel="icon" type="image/svg+xml" href="{{ 'store-icon.svg' | asset_url }}">
+    {%- endif %}
+    <link rel="preload" href="{{ 'inter-latin.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ 'theme.css' | asset_url }}">
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+    {{ content_for_head }}
+  </head>
+  <body class="page-bg min-h-dvh flex flex-col overflow-x-clip antialiased text-white">
+    <div class="bg-noise-overlay pointer-events-none fixed inset-0 z-0" aria-hidden="true"></div>
+    <div class="bg-grid-overlay pointer-events-none fixed inset-0 z-0" aria-hidden="true"></div>
+    <canvas
+      id="ambient-canvas"
+      class="pointer-events-none fixed inset-0 z-0 opacity-70"
+      aria-hidden="true"
+      data-enabled="{{ settings.show_ambient_particles }}"
+    ></canvas>
+    <div class="edge-hairline-left" aria-hidden="true"></div>
+    <div class="edge-hairline-right" aria-hidden="true"></div>
+
+    {% render 'announcement-bar', settings: settings %}
+    {% section 'header' %}
+
+    <main id="main-content" class="relative z-10 flex-1 w-full" role="main">
+      {{ content_for_layout }}
+    </main>
+
+    {% section 'footer' %}
+    {% render 'search-modal', products: products %}
+    {% render 'promo-popup', settings: settings, store: store %}
+
+    {% if settings.show_scroll_top %}
+      <button
+        type="button"
+        id="scroll-to-top-btn"
+        aria-label="Scroll to top"
+        class="scroll-top-btn fixed right-5 bottom-5 z-40 flex size-11 cursor-pointer items-center justify-center rounded-2xl border border-price/35 bg-card/90 text-price shadow-lg backdrop-blur-md hover:border-price hover:bg-price hover:text-[#050805]"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+        </svg>
+      </button>
+    {% endif %}
+
+    <div id="toast-region" aria-live="polite" class="pointer-events-none fixed bottom-5 left-5 z-50 flex flex-col gap-2"></div>
+    <nz-cart-drawer store-id="{{ store.id }}"></nz-cart-drawer>
+    {{ content_for_scripts }}
+  </body>
+</html>

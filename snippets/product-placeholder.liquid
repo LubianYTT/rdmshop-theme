@@ -1,0 +1,32 @@
+{%- comment -%} Cyber-lime fallback artwork when a product has no uploaded image. {%- endcomment -%}
+<div class="media-placeholder relative size-full flex items-center justify-center bg-[#080d07] overflow-hidden">
+  <div
+    class="pointer-events-none absolute inset-0"
+    style="background: radial-gradient(circle at 25% 20%, color-mix(in srgb, var(--color-price) 22%, transparent), transparent 55%), radial-gradient(circle at 80% 85%, color-mix(in srgb, var(--color-price) 16%, transparent), transparent 52%);"
+  ></div>
+  <div
+    class="pointer-events-none absolute inset-0 opacity-30"
+    style="background-image: linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px); background-size: 24px 24px;"
+  ></div>
+  <div class="relative z-10 flex flex-col items-center gap-2.5">
+    <div class="relative flex size-16 items-center justify-center rounded-2xl border border-price/35 bg-black/55 shadow-[0_0_32px_-8px_var(--color-price)] backdrop-blur-sm">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" class="text-price" aria-hidden="true" focusable="false">
+        <path
+          d="M12 2.5 4.5 6.6v10.8L12 21.5l7.5-4.1V6.6L12 2.5Z"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M4.5 6.6 12 10.8l7.5-4.2M12 10.8v10.7"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </div>
+    <span class="font-mono text-[10px] font-bold tracking-[0.22em] text-price/75 uppercase">
+      Digital Access
+    </span>
+  </div>
+</div>

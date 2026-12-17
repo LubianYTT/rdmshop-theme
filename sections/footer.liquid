@@ -1,0 +1,137 @@
+<footer class="relative z-10 mt-24 border-t border-white/8 bg-panel/65 backdrop-blur-md">
+  <div class="mx-auto flex max-w-7xl flex-col gap-10 px-5 py-12 lg:px-8 lg:py-16">
+    {% if store.supportEmail != blank or settings.discord_url != blank or settings.telegram_url != blank %}
+      <div class="obsidian-card spotlight-surface flex flex-col justify-between gap-6 rounded-3xl p-6 sm:flex-row sm:items-center sm:p-8">
+        <div class="relative z-10 max-w-xl">
+          <p class="text-xs font-semibold tracking-widest text-price uppercase">Need Assistance?</p>
+          <h2 class="mt-1.5 text-xl font-bold text-white sm:text-2xl">
+            Questions before ordering or need help with an order?
+          </h2>
+          <p class="mt-1.5 text-sm text-white/55">
+            Reach our support team directly and we will respond as fast as possible.
+          </p>
+        </div>
+        <div class="relative z-10 flex flex-wrap items-center gap-3 shrink-0">
+          {% if store.supportEmail != blank %}
+            <a href="mailto:{{ store.supportEmail }}" class="btn-lime inline-flex items-center gap-2 rounded-2xl px-5 py-3 text-sm">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="m3 7 9 6 9-6"/>
+              </svg>
+              Contact Support
+            </a>
+          {% endif %}
+          {% if settings.discord_url != blank %}
+            <a href="{{ settings.discord_url }}" target="_blank" rel="noopener noreferrer" class="btn-ghost inline-flex items-center gap-2 rounded-2xl px-5 py-3 text-sm font-medium">
+              Join Discord
+            </a>
+          {% elsif settings.telegram_url != blank %}
+            <a href="{{ settings.telegram_url }}" target="_blank" rel="noopener noreferrer" class="btn-ghost inline-flex items-center gap-2 rounded-2xl px-5 py-3 text-sm font-medium">
+              Open Telegram
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
+      <div class="flex flex-col gap-4 md:col-span-5">
+        <a href="/" class="flex items-center gap-3 w-fit">
+          {% render 'brand-logo', settings: settings, store: store, logo_class: 'size-10 rounded-xl' %}
+          <span class="text-lg font-bold tracking-tight text-white">{{ store.name | default: 'RDMShop' }}</span>
+        </a>
+        {% if settings.footer_tagline != blank %}
+          <p class="max-w-sm text-sm leading-relaxed text-white/50">
+            {{ settings.footer_tagline }}
+          </p>
+        {% endif %}
+        <div class="flex items-center gap-2 text-xs text-white/45 pt-1">
+          <span>Powered by</span>
+          <a
+            href="https://novinzo.com/"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/4 px-2 py-1 text-white/80 transition-colors hover:border-price/40 hover:text-white"
+          >
+            <img src="{{ 'novinzo.svg' | asset_url }}" alt="Novinzo" width="12" height="12">
+            <span class="font-medium">Novinzo</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7">
+        <div class="flex flex-col gap-2.5">
+          <p class="text-[11px] font-bold tracking-[0.14em] text-price/90 uppercase mb-1">Navigation</p>
+          <a href="/" class="text-sm text-white/65 transition-colors hover:text-white">Home</a>
+          <a href="/#products" class="text-sm text-white/65 transition-colors hover:text-white">Products</a>
+          <a href="/orders" class="text-sm text-white/65 transition-colors hover:text-white">Orders &amp; Account</a>
+          {% if settings.show_faq %}
+            <a href="/faq" class="text-sm text-white/65 transition-colors hover:text-white">FAQ</a>
+          {% endif %}
+        </div>
+
+        {% if store.termsOfService != blank or store.refundPolicy != blank or store.privacyPolicy != blank %}
+          <div class="flex flex-col gap-2.5">
+            <p class="text-[11px] font-bold tracking-[0.14em] text-price/90 uppercase mb-1">Legal</p>
+            {% if store.termsOfService != blank %}
+              <a href="/terms" class="text-sm text-white/65 transition-colors hover:text-white">Terms of Service</a>
+            {% endif %}
+            {% if store.refundPolicy != blank %}
+              <a href="/refund" class="text-sm text-white/65 transition-colors hover:text-white">Refund Policy</a>
+            {% endif %}
+            {% if store.privacyPolicy != blank %}
+              <a href="/privacy" class="text-sm text-white/65 transition-colors hover:text-white">Privacy Policy</a>
+            {% endif %}
+          </div>
+        {% endif %}
+
+        {% assign has_footer_contact = false %}
+        {% if store.supportEmail != blank or settings.discord_url != blank or settings.telegram_url != blank or settings.instagram_url != blank or settings.tiktok_url != blank or settings.youtube_url != blank or settings.x_url != blank %}
+          {% assign has_footer_contact = true %}
+        {% endif %}
+        {% if has_footer_contact %}
+          <div class="flex flex-col gap-2.5">
+            <p class="text-[11px] font-bold tracking-[0.14em] text-price/90 uppercase mb-1">Connect</p>
+            {% if store.supportEmail != blank %}
+              <a href="mailto:{{ store.supportEmail }}" class="text-sm text-white/65 transition-colors hover:text-white">Email Support</a>
+            {% endif %}
+            {% if settings.discord_url != blank %}
+              <a href="{{ settings.discord_url }}" target="_blank" rel="noopener noreferrer" class="text-sm text-white/65 transition-colors hover:text-price">Discord</a>
+            {% endif %}
+            {% if settings.telegram_url != blank %}
+              <a href="{{ settings.telegram_url }}" target="_blank" rel="noopener noreferrer" class="text-sm text-white/65 transition-colors hover:text-price">Telegram</a>
+            {% endif %}
+            {% if settings.instagram_url != blank %}
+              <a href="{{ settings.instagram_url }}" target="_blank" rel="noopener noreferrer" class="text-sm text-white/65 transition-colors hover:text-price">Instagram</a>
+            {% endif %}
+            {% if settings.tiktok_url != blank %}
+              <a href="{{ settings.tiktok_url }}" target="_blank" rel="noopener noreferrer" class="text-sm text-white/65 transition-colors hover:text-price">TikTok</a>
+            {% endif %}
+            {% if settings.youtube_url != blank %}
+              <a href="{{ settings.youtube_url }}" target="_blank" rel="noopener noreferrer" class="text-sm text-white/65 transition-colors hover:text-price">YouTube</a>
+            {% endif %}
+            {% if settings.x_url != blank %}
+              <a href="{{ settings.x_url }}" target="_blank" rel="noopener noreferrer" class="text-sm text-white/65 transition-colors hover:text-price">X / Twitter</a>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-4 border-t border-white/8 pt-6 sm:flex-row sm:items-center sm:justify-between">
+      <p class="text-xs text-white/45">
+        &copy; {{ 'now' | date: '%Y' }} {{ store.name | default: 'RDMShop' }}. All rights reserved.
+      </p>
+
+      {% if settings.show_payment_badges %}
+        <div class="flex flex-wrap items-center gap-2" aria-label="Accepted payment methods">
+          <span class="rounded-lg border border-white/10 bg-white/4 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-white/70">VISA</span>
+          <span class="rounded-lg border border-white/10 bg-white/4 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-white/70">MASTERCARD</span>
+          <span class="rounded-lg border border-white/10 bg-white/4 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-white/70">AMEX</span>
+          <span class="rounded-lg border border-white/10 bg-white/4 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-white/70">APPLE PAY</span>
+          <span class="rounded-lg border border-price/25 bg-price/10 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-price">CRYPTO</span>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</footer>

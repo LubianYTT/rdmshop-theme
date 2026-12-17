@@ -1,0 +1,32 @@
+{%- comment -%}
+  Resolves the storefront mark in priority order:
+  1. Dashboard Theme Setting custom logo override (`settings.brand_logo`)
+  2. Store Settings uploaded logo (`store.logoImageUrl`)
+  3. Bundled skull emblem (`assets/brand-logo.jpg`)
+{%- endcomment -%}
+{%- assign size_cls = logo_class | default: 'size-9 rounded-xl' -%}
+{%- if settings.brand_logo -%}
+  <img
+    src="{{ settings.brand_logo | image_url: width: 128 }}"
+    alt="{{ alt_text | default: '' }}"
+    width="64"
+    height="64"
+    class="block {{ size_cls }} shrink-0 object-cover ring-1 ring-white/15"
+  >
+{%- elsif store.logoImageUrl -%}
+  <img
+    src="{{ store.logoImageUrl | image_url: width: 128 }}"
+    alt="{{ alt_text | default: '' }}"
+    width="64"
+    height="64"
+    class="block {{ size_cls }} shrink-0 object-cover ring-1 ring-white/15"
+  >
+{%- else -%}
+  <img
+    src="{{ 'brand-logo.jpg' | asset_url }}"
+    alt="{{ alt_text | default: '' }}"
+    width="64"
+    height="64"
+    class="block {{ size_cls }} shrink-0 object-cover ring-1 ring-price/35"
+  >
+{%- endif -%}

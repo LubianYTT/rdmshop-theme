@@ -1,0 +1,149 @@
+{% layout 'default' %}
+
+{% plugin "categories.all" as categories %}
+{% assign selected_category_slug = categoryFilter.slug %}
+{% assign selected_category = null %}
+{% if selected_category_slug and categories %}
+  {% assign selected_category = categories | where: 'slug', selected_category_slug | first %}
+{% endif %}
+
+{% render 'hero', settings: settings, store: store, products: products %}
+{% render 'promo-banner', settings: settings %}
+
+<section id="products" class="py-12 lg:py-16 scroll-mt-24">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8 flex flex-col gap-8">
+    <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+      <div>
+        <p class="text-xs font-bold tracking-[0.16em] text-price uppercase">Storefront Catalog</p>
+        <div class="mt-1 flex items-center gap-3">
+          <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">All Products</h2>
+          <span
+            id="catalog-count-badge"
+            class="rounded-full border border-price/30 bg-price/12 px-3 py-0.5 font-mono text-xs font-semibold text-price"
+          >
+            {{ products.size }}
+          </span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="obsidian-card flex items-center gap-2.5 rounded-2xl px-3.5 py-2 focus-within:border-price/55">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 text-white/45" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path stroke-linecap="round" d="m20 20-3.5-3.5"/>
+          </svg>
+          <input
+            id="catalog-inline-search"
+            type="search"
+            autocomplete="off"
+            placeholder="Filter products..."
+            aria-label="Filter products"
+            class="w-44 sm:w-56 bg-transparent text-sm text-white placeholder:text-white/40 focus:outline-none"
+          >
+        </div>
+
+        {% if settings.show_category_filter %}
+          <form
+            method="get"
+            action="/"
+            class="obsidian-card flex min-h-10 w-fit max-w-full min-w-0 items-center rounded-2xl px-3.5 py-2 text-sm focus-within:border-price/55 [&_nz-categories-dropdown]:min-w-0 [&_select]:max-w-full [&_select]:text-ellipsis"
+          >
+            <label for="category" class="shrink-0 text-xs font-medium text-white/45">Category:</label>
+            {% plugin_block "categories/category-dropdown@1", placeholder: "All categories", selected: selected_category_slug %}
+            <noscript><button type="submit" class="ml-2 font-semibold text-price">Apply</button></noscript>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if settings.show_category_filter and categories and categories.size > 0 %}
+      <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter by category">
+        <button
+          type="button"
+          data-category-pill=""
+          data-active="{% if selected_category == null %}true{% else %}false{% endif %}"
+          class="cat-pill cursor-pointer rounded-full px-4 py-2 text-xs font-semibold"
+        >
+          All
+        </button>
+        {% for category in categories %}
+          <button
+            type="button"
+            data-category-pill="{{ category.slug }}"
+            data-category-ids="{{ category.productIds | join: ',' }}"
+            data-active="{% if selected_category and selected_category.slug == category.slug %}true{% else %}false{% endif %}"
+            class="cat-pill cursor-pointer rounded-full px-4 py-2 text-xs font-semibold"
+          >
+            {{ category.name }}
+          </button>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if catalogUnavailable %}
+      <div
+        id="catalog-unavailable"
+        role="alert"
+        class="obsidian-card flex flex-col items-center gap-4 rounded-3xl px-6 py-14 text-center"
+      >
+        <p class="text-base font-semibold text-white">We couldn't load the products right now.</p>
+        <p class="text-sm text-white/50">Please reload the page to retry fetching the store catalog.</p>
+        <a href="" class="btn-lime rounded-2xl px-5 py-3 text-sm font-bold">
+          Reload page
+        </a>
+      </div>
+    {% else %}
+      {% assign visible_product_count = 0 %}
+      <ul
+        id="product-grid"
+        class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 list-none p-0 m-0"
+      >
+        {% for product in products %}
+          {% assign product_hidden = false %}
+          {% if selected_category %}
+            {% unless selected_category.productIds contains product.id %}
+              {% assign product_hidden = true %}
+            {% endunless %}
+          {% endif %}
+          {% unless product_hidden %}
+            {% assign visible_product_count = visible_product_count | plus: 1 %}
+          {% endunless %}
+          <li
+            data-category-product="{{ product.id }}"
+            {% if product_hidden %}
+              hidden
+            {% endif %}
+          >
+            {% render 'product-card', product: product, hidden: product_hidden %}
+          </li>
+        {% endfor %}
+      </ul>
+
+      <div
+        id="category-empty"
+        {% if visible_product_count > 0 %}
+          hidden
+        {% endif %}
+        class="obsidian-card flex flex-col items-center gap-3 rounded-3xl px-6 py-14 text-center"
+      >
+        <p class="text-sm font-medium text-white/75">
+          No products match
+          <span id="empty-filter-label" class="text-price font-semibold">
+            {%- if selected_category %}{{ selected_category.name }}{% else %}your current filter{% endif -%}
+          </span>.
+        </p>
+        <button
+          type="button"
+          id="reset-catalog-filters"
+          class="btn-ghost cursor-pointer rounded-xl px-4 py-2 text-xs font-semibold"
+        >
+          Reset filters
+        </button>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% render 'features-grid', settings: settings %}
+{% render 'socials-grid', settings: settings %}
+{% render 'faq-section', settings: settings %}

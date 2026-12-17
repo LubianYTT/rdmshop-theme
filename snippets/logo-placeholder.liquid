@@ -1,0 +1,9 @@
+{%- comment -%} Stand-in emblem when a store has no uploaded logo. {%- endcomment -%}
+<img
+  src="{{ 'brand-logo.jpg' | asset_url }}"
+  alt=""
+  width="64"
+  height="64"
+  class="block {{ logo_size | default: 'size-8' }} shrink-0 rounded-full object-cover ring-1 ring-price/40"
+  aria-hidden="true"
+>

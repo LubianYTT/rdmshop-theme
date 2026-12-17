@@ -1,0 +1,80 @@
+<div
+  id="search-modal"
+  hidden
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="search-modal-label"
+  class="fixed inset-0 z-50 flex items-start justify-center bg-black/75 p-4 pt-20 backdrop-blur-md"
+>
+  <div
+    id="search-modal-dialog"
+    class="obsidian-card w-full max-w-2xl overflow-hidden rounded-3xl border border-price/30 shadow-[0_32px_80px_-15px_rgba(0,0,0,0.95)]"
+  >
+    <form action="/" method="get" id="search-modal-form" class="flex items-center gap-3 border-b border-white/10 px-5 py-4">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 text-price" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/>
+        <path stroke-linecap="round" d="m20 20-3.5-3.5"/>
+      </svg>
+      <label id="search-modal-label" for="search-modal-input" class="sr-only">Search products</label>
+      <input
+        id="search-modal-input"
+        name="q"
+        type="search"
+        autocomplete="off"
+        placeholder="Search catalog by product name..."
+        class="w-full bg-transparent text-base text-white placeholder:text-white/40 focus:outline-none"
+      >
+      <button
+        type="button"
+        data-search-close
+        aria-label="Close search"
+        class="rounded-lg border border-white/12 bg-white/5 px-2 py-1 font-mono text-[11px] text-white/60 transition-colors hover:border-price/40 hover:text-white cursor-pointer"
+      >
+        ESC
+      </button>
+    </form>
+
+    <div id="search-modal-results" class="max-h-[60vh] overflow-y-auto p-3">
+      {% if products and products.size > 0 %}
+        <div class="flex flex-col gap-1.5" data-search-list>
+          {% for product in products %}
+            <a
+              href="/products/{{ product.urlSlug }}"
+              data-search-item
+              data-search-title="{{ product.name | downcase }}"
+              class="flex items-center justify-between gap-4 rounded-2xl p-2.5 transition-colors hover:bg-price/10"
+            >
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="size-12 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-well">
+                  {% if product.firstImageUrl %}
+                    {{ product.firstImageUrl | image_tag: alt: product.name, class: 'size-full object-cover', widths: '120, 240', sizes: '48px', lazy: true }}
+                  {% else %}
+                    {% render 'product-placeholder' %}
+                  {% endif %}
+                </div>
+                <div class="min-w-0">
+                  <p class="truncate text-sm font-semibold text-white">{{ product.name }}</p>
+                  {% if product.lowestVariantPrice %}
+                    <p class="font-mono text-xs font-semibold text-price">
+                      From {{ product.lowestVariantPrice | money }}
+                    </p>
+                  {% endif %}
+                </div>
+              </div>
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" class="shrink-0 text-white/40" aria-hidden="true">
+                <path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd"/>
+              </svg>
+            </a>
+          {% endfor %}
+        </div>
+        <p id="search-modal-empty" hidden class="py-10 text-center text-sm text-white/45">
+          No matching products found.
+        </p>
+      {% else %}
+        <div class="py-8 text-center">
+          <p class="text-sm text-white/55">Type your search term and press Enter to search the store catalog.</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>

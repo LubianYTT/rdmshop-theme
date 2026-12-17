@@ -1,0 +1,27 @@
+{% if settings.show_announcement and settings.announcement_text != blank %}
+  <div
+    id="announcement-bar"
+    class="relative z-40 border-b border-price/20 bg-panel/95 text-xs text-white/85 backdrop-blur-md"
+  >
+    <div class="mx-auto flex max-w-7xl items-center justify-center gap-2.5 px-4 py-2 text-center">
+      {% if settings.announcement_badge != blank %}
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-price/35 bg-price/12 px-2 py-0.5 text-[10px] font-bold tracking-wider text-price uppercase">
+          <span class="beacon-dot" style="width:6px;height:6px;"></span>
+          {{ settings.announcement_badge }}
+        </span>
+      {% endif %}
+      <span class="truncate">{{ settings.announcement_text }}</span>
+      {% if settings.announcement_link != blank %}
+        <a
+          href="{{ settings.announcement_link }}"
+          class="inline-flex shrink-0 items-center gap-1 font-semibold text-price transition-opacity hover:opacity-80"
+        >
+          <span>{{ settings.announcement_link_text | default: 'View' }}</span>
+          <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd"/>
+          </svg>
+        </a>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}

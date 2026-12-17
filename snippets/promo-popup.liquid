@@ -1,0 +1,49 @@
+{% if settings.show_popup and settings.popup_title != blank %}
+  <div
+    id="promo-popup"
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="promo-popup-title"
+    class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
+  >
+    <div class="obsidian-card relative w-full max-w-md overflow-hidden rounded-3xl border border-price/40 p-7 text-center shadow-[0_32px_80px_-15px_rgba(0,0,0,0.95)]">
+      <div
+        class="pointer-events-none absolute -top-20 left-1/2 size-48 -translate-x-1/2 rounded-full opacity-40 blur-3xl"
+        style="background: radial-gradient(circle, var(--color-price), transparent 70%);"
+        aria-hidden="true"
+      ></div>
+      <button
+        type="button"
+        data-popup-close
+        aria-label="Close popup"
+        class="absolute top-4 right-4 z-10 flex size-8 cursor-pointer items-center justify-center rounded-full border border-white/12 bg-white/6 text-white/70 transition-colors hover:border-price/40 hover:text-white"
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/>
+        </svg>
+      </button>
+
+      <div class="relative z-10 flex flex-col items-center gap-4">
+        {% render 'brand-logo', settings: settings, store: store, logo_class: 'size-14 rounded-2xl' %}
+        <h3 id="promo-popup-title" class="text-2xl font-extrabold text-white">
+          {{ settings.popup_title }}
+        </h3>
+        {% if settings.popup_content != blank %}
+          <p class="text-sm leading-relaxed text-white/65">
+            {{ settings.popup_content }}
+          </p>
+        {% endif %}
+        {% if settings.popup_cta_text != blank %}
+          <a
+            href="{{ settings.popup_cta_link | default: '/#products' }}"
+            data-popup-close
+            class="btn-lime mt-2 inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-bold"
+          >
+            {{ settings.popup_cta_text }}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endif %}

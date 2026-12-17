@@ -1,0 +1,131 @@
+<header id="site-header" class="glass-nav sticky top-0 z-30 transition-all duration-300">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 lg:px-8">
+    <div class="flex items-center gap-8">
+      <a href="/" class="group flex items-center gap-3">
+        {% render 'brand-logo', settings: settings, store: store, logo_class: 'size-9 rounded-xl transition-transform duration-200 group-hover:scale-105' %}
+        <div class="flex flex-col">
+          <span class="whitespace-nowrap text-sm sm:text-base font-bold tracking-tight text-white transition-colors group-hover:text-price">
+            {{ store.name | default: 'RDMShop' }}
+          </span>
+          <span class="hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap text-[10px] font-medium tracking-wider text-white/45 uppercase">
+            <span class="size-1.5 shrink-0 rounded-full bg-price"></span>
+            Store Online
+          </span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
+        <a href="/" class="rounded-xl px-3.5 py-2 text-sm font-medium text-white/75 transition-colors hover:bg-white/6 hover:text-white">
+          Home
+        </a>
+        <a href="/#products" class="rounded-xl px-3.5 py-2 text-sm font-medium text-white/75 transition-colors hover:bg-white/6 hover:text-white">
+          Products
+        </a>
+        {% if settings.show_features %}
+          <a href="/#features" class="rounded-xl px-3.5 py-2 text-sm font-medium text-white/75 transition-colors hover:bg-white/6 hover:text-white">
+            Features
+          </a>
+        {% endif %}
+        {% if settings.show_faq %}
+          <a href="/faq" class="rounded-xl px-3.5 py-2 text-sm font-medium text-white/75 transition-colors hover:bg-white/6 hover:text-white">
+            FAQ
+          </a>
+        {% endif %}
+        {% if store.termsOfService != blank %}
+          <a href="/terms" class="rounded-xl px-3.5 py-2 text-sm font-medium text-white/75 transition-colors hover:bg-white/6 hover:text-white">
+            Terms
+          </a>
+        {% endif %}
+        {% if settings.discord_url != blank %}
+          <a
+            href="{{ settings.discord_url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-medium text-price/90 transition-colors hover:bg-price/10 hover:text-price"
+          >
+            Discord
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/>
+            </svg>
+          </a>
+        {% endif %}
+      </nav>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        data-search-open
+        aria-label="Search products"
+        class="btn-ghost flex h-9 cursor-pointer items-center gap-2 rounded-xl px-3 text-xs font-medium text-white/75"
+      >
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path stroke-linecap="round" d="m20 20-3.5-3.5"/>
+        </svg>
+        <span class="hidden sm:inline">Search</span>
+        <kbd class="hidden lg:inline-flex items-center rounded-md border border-white/12 bg-black/40 px-1.5 py-0.5 font-mono text-[10px] text-white/45">
+          Ctrl K
+        </kbd>
+      </button>
+
+      <a
+        href="/orders"
+        aria-label="Account & Orders"
+        title="Orders & Account"
+        class="btn-ghost flex size-9 items-center justify-center rounded-xl text-white/75"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"/>
+          <path stroke-linecap="round" d="M5 20a7 7 0 0 1 14 0"/>
+        </svg>
+      </a>
+
+      <button
+        type="button"
+        data-cart-open
+        aria-label="Open Cart"
+        class="btn-ghost relative flex size-9 cursor-pointer items-center justify-center rounded-xl text-white/85"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l-1 13H7L6 7Z"/>
+          <path stroke-linecap="round" d="M9 7V5a3 3 0 0 1 6 0v2"/>
+        </svg>
+        <nz-cart-counter hidden-when-empty class="absolute -top-1.5 -right-1.5"></nz-cart-counter>
+      </button>
+
+      <button
+        type="button"
+        data-mobile-nav-toggle
+        aria-expanded="false"
+        aria-controls="mobile-nav-panel"
+        aria-label="Toggle menu"
+        class="btn-ghost flex size-9 cursor-pointer items-center justify-center rounded-xl text-white/80 md:hidden"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-nav-panel" hidden class="border-t border-white/8 bg-panel/95 px-5 py-4 backdrop-blur-xl md:hidden">
+    <nav aria-label="Mobile navigation" class="flex flex-col gap-1">
+      <a href="/" class="rounded-xl px-3.5 py-2.5 text-sm font-medium text-white/80 hover:bg-white/6 hover:text-white">Home</a>
+      <a href="/#products" class="rounded-xl px-3.5 py-2.5 text-sm font-medium text-white/80 hover:bg-white/6 hover:text-white">Products</a>
+      {% if settings.show_features %}
+        <a href="/#features" class="rounded-xl px-3.5 py-2.5 text-sm font-medium text-white/80 hover:bg-white/6 hover:text-white">Features</a>
+      {% endif %}
+      {% if settings.show_faq %}
+        <a href="/faq" class="rounded-xl px-3.5 py-2.5 text-sm font-medium text-white/80 hover:bg-white/6 hover:text-white">FAQ</a>
+      {% endif %}
+      {% if store.termsOfService != blank %}
+        <a href="/terms" class="rounded-xl px-3.5 py-2.5 text-sm font-medium text-white/80 hover:bg-white/6 hover:text-white">Terms of Service</a>
+      {% endif %}
+      <a href="/orders" class="rounded-xl px-3.5 py-2.5 text-sm font-medium text-white/80 hover:bg-white/6 hover:text-white">Orders &amp; Account</a>
+      {% if settings.discord_url != blank %}
+        <a href="{{ settings.discord_url }}" target="_blank" rel="noopener noreferrer" class="rounded-xl px-3.5 py-2.5 text-sm font-medium text-price hover:bg-price/10">Discord Community</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>

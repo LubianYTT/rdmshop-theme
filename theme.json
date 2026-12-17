@@ -1,0 +1,466 @@
+{
+  "name": "RDMShop",
+  "description": "High-contrast obsidian and acid-lime digital storefront theme tailored for RDMShop on Novinzo.",
+  "author": "VANTA",
+  "tags": ["dark", "green", "lime", "gaming", "digital", "modern"],
+  "version": "1.0.0",
+  "changelog": "Ported SellAuth storefront architecture onto Novinzo with acid-lime obsidian styling.",
+  "status": "published",
+  "extends": "starter@1.5.7",
+  "routes": [
+    {
+      "path": "/faq",
+      "template": "faq",
+      "title": "FAQ",
+      "description": "Frequently asked questions, delivery speed, payment security, and support."
+    }
+  ],
+  "settings": [
+    {
+      "id": "accent_color",
+      "type": "color",
+      "label": "Accent colour",
+      "default": "#76ff03"
+    },
+    {
+      "id": "brand_logo",
+      "type": "image",
+      "label": "Custom logo override",
+      "group": "Branding"
+    },
+    {
+      "id": "show_ambient_particles",
+      "type": "boolean",
+      "label": "Animated ambient particles",
+      "group": "Branding",
+      "default": true
+    },
+    {
+      "id": "show_announcement",
+      "type": "boolean",
+      "label": "Show announcement bar",
+      "group": "Announcement bar",
+      "default": true
+    },
+    {
+      "id": "announcement_badge",
+      "type": "text",
+      "label": "Badge label",
+      "group": "Announcement bar",
+      "default": "LIVE"
+    },
+    {
+      "id": "announcement_text",
+      "type": "text",
+      "label": "Announcement text",
+      "group": "Announcement bar",
+      "default": "Instant automated delivery active on all digital products."
+    },
+    {
+      "id": "announcement_link_text",
+      "type": "text",
+      "label": "Link text",
+      "group": "Announcement bar",
+      "default": "Browse Catalog"
+    },
+    {
+      "id": "announcement_link",
+      "type": "text",
+      "label": "Link URL",
+      "group": "Announcement bar",
+      "default": "/#products"
+    },
+    {
+      "id": "hero_badge",
+      "type": "text",
+      "label": "Hero top badge",
+      "group": "Home page",
+      "default": "RDMShop · Automated Storefront"
+    },
+    {
+      "id": "hero_heading",
+      "type": "text",
+      "label": "Heading",
+      "group": "Home page",
+      "default": ""
+    },
+    {
+      "id": "hero_text",
+      "type": "textarea",
+      "label": "Text under the heading",
+      "group": "Home page",
+      "default": "Instant delivery, encrypted checkout, and reliable 24/7 support."
+    },
+    {
+      "id": "hero_cta_text",
+      "type": "text",
+      "label": "Primary CTA label",
+      "group": "Home page",
+      "default": "Explore Products"
+    },
+    {
+      "id": "hero_cta_link",
+      "type": "text",
+      "label": "Primary CTA URL",
+      "group": "Home page",
+      "default": "/#products"
+    },
+    {
+      "id": "hero_secondary_text",
+      "type": "text",
+      "label": "Secondary CTA label",
+      "group": "Home page",
+      "default": "FAQ"
+    },
+    {
+      "id": "hero_secondary_link",
+      "type": "text",
+      "label": "Secondary CTA URL",
+      "group": "Home page",
+      "default": "/#faq"
+    },
+    {
+      "id": "show_hero_search",
+      "type": "boolean",
+      "label": "Show hero search bar",
+      "group": "Home page",
+      "default": true
+    },
+    {
+      "id": "show_hero_emblem",
+      "type": "boolean",
+      "label": "Show hero emblem card",
+      "group": "Home page",
+      "default": true
+    },
+    {
+      "id": "show_customer_count",
+      "type": "boolean",
+      "label": "Show the customer count",
+      "group": "Home page",
+      "default": true
+    },
+    {
+      "id": "show_stats_bar",
+      "type": "boolean",
+      "label": "Show hero stats bar",
+      "group": "Home page",
+      "default": true
+    },
+    {
+      "id": "stat_delivery_value",
+      "type": "text",
+      "label": "Delivery stat value",
+      "group": "Home page",
+      "default": "Instant"
+    },
+    {
+      "id": "stat_delivery_label",
+      "type": "text",
+      "label": "Delivery stat label",
+      "group": "Home page",
+      "default": "Auto Fulfillment"
+    },
+    {
+      "id": "stat_support_value",
+      "type": "text",
+      "label": "Support stat value",
+      "group": "Home page",
+      "default": "24/7"
+    },
+    {
+      "id": "stat_support_label",
+      "type": "text",
+      "label": "Support stat label",
+      "group": "Home page",
+      "default": "Priority Support"
+    },
+    {
+      "id": "show_category_filter",
+      "type": "boolean",
+      "label": "Show the category filter",
+      "group": "Home page",
+      "default": true
+    },
+    {
+      "id": "show_promo_banner",
+      "type": "boolean",
+      "label": "Show promo banner",
+      "group": "Promo banner",
+      "default": false
+    },
+    {
+      "id": "promo_badge",
+      "type": "text",
+      "label": "Promo badge",
+      "group": "Promo banner",
+      "default": "LIMITED DROP"
+    },
+    {
+      "id": "promo_title",
+      "type": "text",
+      "label": "Promo heading",
+      "group": "Promo banner",
+      "default": "10% OFF Your First Order"
+    },
+    {
+      "id": "promo_text",
+      "type": "text",
+      "label": "Promo description",
+      "group": "Promo banner",
+      "default": "Copy the discount code below and apply it directly at checkout."
+    },
+    {
+      "id": "promo_code",
+      "type": "text",
+      "label": "Promo code (optional)",
+      "group": "Promo banner",
+      "default": "RDM10"
+    },
+    {
+      "id": "promo_cta_text",
+      "type": "text",
+      "label": "Promo button label",
+      "group": "Promo banner",
+      "default": "Claim Offer"
+    },
+    {
+      "id": "promo_cta_link",
+      "type": "text",
+      "label": "Promo button link",
+      "group": "Promo banner",
+      "default": "/#products"
+    },
+    {
+      "id": "show_popup",
+      "type": "boolean",
+      "label": "Show welcome popup",
+      "group": "Promo popup",
+      "default": false
+    },
+    {
+      "id": "popup_title",
+      "type": "text",
+      "label": "Popup title",
+      "group": "Promo popup",
+      "default": "Special Store Offer"
+    },
+    {
+      "id": "popup_content",
+      "type": "textarea",
+      "label": "Popup message",
+      "group": "Promo popup",
+      "default": "Instant automated delivery on every item in the catalog."
+    },
+    {
+      "id": "popup_cta_text",
+      "type": "text",
+      "label": "Popup button text",
+      "group": "Promo popup",
+      "default": "Browse Catalog"
+    },
+    {
+      "id": "popup_cta_link",
+      "type": "text",
+      "label": "Popup button link",
+      "group": "Promo popup",
+      "default": "/#products"
+    },
+    {
+      "id": "show_features",
+      "type": "boolean",
+      "label": "Show features section",
+      "group": "Features",
+      "default": true
+    },
+    {
+      "id": "features_title",
+      "type": "text",
+      "label": "Section heading",
+      "group": "Features",
+      "default": "Why Customers Choose Us"
+    },
+    {
+      "id": "feature_1_title",
+      "type": "text",
+      "label": "Feature 1 title",
+      "group": "Features",
+      "default": "Instant Delivery"
+    },
+    {
+      "id": "feature_1_text",
+      "type": "textarea",
+      "label": "Feature 1 description",
+      "group": "Features",
+      "default": "Automated fulfillment delivers your order immediately after payment clears."
+    },
+    {
+      "id": "feature_2_title",
+      "type": "text",
+      "label": "Feature 2 title",
+      "group": "Features",
+      "default": "Encrypted Payments"
+    },
+    {
+      "id": "feature_2_text",
+      "type": "textarea",
+      "label": "Feature 2 description",
+      "group": "Features",
+      "default": "Protected checkout flows supporting cards, wallets, and fast verification."
+    },
+    {
+      "id": "feature_3_title",
+      "type": "text",
+      "label": "Feature 3 title",
+      "group": "Features",
+      "default": "24/7 Support"
+    },
+    {
+      "id": "feature_3_text",
+      "type": "textarea",
+      "label": "Feature 3 description",
+      "group": "Features",
+      "default": "Direct assistance whenever you need help with setup, billing, or orders."
+    },
+    {
+      "id": "socials_title",
+      "type": "text",
+      "label": "Socials heading",
+      "group": "Socials",
+      "default": "Connect With Us"
+    },
+    {
+      "id": "discord_url",
+      "type": "text",
+      "label": "Discord URL",
+      "group": "Socials",
+      "default": ""
+    },
+    {
+      "id": "telegram_url",
+      "type": "text",
+      "label": "Telegram URL",
+      "group": "Socials",
+      "default": ""
+    },
+    {
+      "id": "instagram_url",
+      "type": "text",
+      "label": "Instagram URL",
+      "group": "Socials",
+      "default": ""
+    },
+    {
+      "id": "tiktok_url",
+      "type": "text",
+      "label": "TikTok URL",
+      "group": "Socials",
+      "default": ""
+    },
+    {
+      "id": "youtube_url",
+      "type": "text",
+      "label": "YouTube URL",
+      "group": "Socials",
+      "default": ""
+    },
+    {
+      "id": "x_url",
+      "type": "text",
+      "label": "X (Twitter) URL",
+      "group": "Socials",
+      "default": ""
+    },
+    {
+      "id": "show_faq",
+      "type": "boolean",
+      "label": "Show FAQ section",
+      "group": "FAQ",
+      "default": true
+    },
+    {
+      "id": "faq_title",
+      "type": "text",
+      "label": "FAQ heading",
+      "group": "FAQ",
+      "default": "Frequently Asked Questions"
+    },
+    {
+      "id": "faq_1_q",
+      "type": "text",
+      "label": "Question 1",
+      "group": "FAQ",
+      "default": "How fast will I receive my order?"
+    },
+    {
+      "id": "faq_1_a",
+      "type": "textarea",
+      "label": "Answer 1",
+      "group": "FAQ",
+      "default": "All digital orders are processed automatically and delivered within seconds of payment confirmation."
+    },
+    {
+      "id": "faq_2_q",
+      "type": "text",
+      "label": "Question 2",
+      "group": "FAQ",
+      "default": "Where can I access my purchases and invoices?"
+    },
+    {
+      "id": "faq_2_a",
+      "type": "textarea",
+      "label": "Answer 2",
+      "group": "FAQ",
+      "default": "Sign in from the Account button in the top bar or visit /orders to view your full order history and keys."
+    },
+    {
+      "id": "faq_3_q",
+      "type": "text",
+      "label": "Question 3",
+      "group": "FAQ",
+      "default": "Which payment methods are accepted?"
+    },
+    {
+      "id": "faq_3_a",
+      "type": "textarea",
+      "label": "Answer 3",
+      "group": "FAQ",
+      "default": "You can pay securely at checkout using any payment method enabled for the store."
+    },
+    {
+      "id": "faq_4_q",
+      "type": "text",
+      "label": "Question 4",
+      "group": "FAQ",
+      "default": "How do I reach support if I need assistance?"
+    },
+    {
+      "id": "faq_4_a",
+      "type": "textarea",
+      "label": "Answer 4",
+      "group": "FAQ",
+      "default": "Reach out via our support email in the footer or join our Discord / Telegram community."
+    },
+    {
+      "id": "footer_tagline",
+      "type": "textarea",
+      "label": "Footer store summary",
+      "group": "Footer",
+      "default": "Automated digital storefront delivering instant access with encrypted checkout."
+    },
+    {
+      "id": "show_payment_badges",
+      "type": "boolean",
+      "label": "Show payment method badges",
+      "group": "Footer",
+      "default": true
+    },
+    {
+      "id": "show_scroll_top",
+      "type": "boolean",
+      "label": "Show scroll-to-top button",
+      "group": "Footer",
+      "default": true
+    }
+  ]
+}

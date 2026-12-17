@@ -1,0 +1,227 @@
+{%- assign active_store_name = store.name | default: 'RDMShop' -%}
+{%- assign default_headline = 'Welcome to ' | append: active_store_name -%}
+{%- assign store_headline = store.headline | default: default_headline -%}
+{%- assign raw_heading = settings.hero_heading | default: store_headline -%}
+
+<section class="relative pt-10 pb-6 sm:pt-16 sm:pb-10 lg:pt-20 lg:pb-12">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="{% if settings.show_hero_emblem %}grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10{% else %}mx-auto max-w-3xl text-center{% endif %}">
+      <div class="{% if settings.show_hero_emblem %}lg:col-span-7{% endif %} flex flex-col {% unless settings.show_hero_emblem %}items-center{% endunless %} gap-6">
+        {% if settings.hero_badge != blank %}
+          <div class="inline-flex w-fit items-center gap-2 rounded-full border border-price/35 bg-price/12 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-price shadow-[0_0_28px_-8px_var(--color-price)]">
+            <span class="beacon-dot"></span>
+            <span>{{ settings.hero_badge }}</span>
+          </div>
+        {% endif %}
+
+        <h1 class="text-4xl font-extrabold tracking-[-0.03em] text-white sm:text-5xl lg:text-6xl leading-[1.06] text-balance">
+          {% if raw_heading contains active_store_name %}
+            {% assign sentinel_heading = raw_heading | append: '@@NZ_END@@' %}
+            {% assign heading_parts = sentinel_heading | split: active_store_name %}
+            {% for part in heading_parts %}
+              {%- assign clean_part = part | remove: '@@NZ_END@@' -%}
+              {{- clean_part -}}
+              {% unless forloop.last %}
+                <span class="hero-store-highlight">{{ active_store_name }}</span>
+              {% endunless %}
+            {% endfor %}
+          {% else %}
+            {{ raw_heading }}
+          {% endif %}
+        </h1>
+
+        {% if settings.hero_text != blank %}
+          <p class="max-w-xl text-base leading-relaxed text-white/65 sm:text-lg" data-typewriter-text="{{ settings.hero_text }}">
+            <span data-typewriter-output>{{ settings.hero_text }}</span><span class="typewriter-caret" aria-hidden="true"></span>
+          </p>
+        {% endif %}
+
+        {% if settings.show_hero_search %}
+          <div class="w-full max-w-xl">
+            <div class="obsidian-card flex items-center gap-3 rounded-2xl px-4 py-2.5 focus-within:border-price/70 focus-within:shadow-[0_0_32px_-10px_var(--color-price)]">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 text-price" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <path stroke-linecap="round" d="m20 20-3.5-3.5"/>
+              </svg>
+              <input
+                id="hero-product-search"
+                type="search"
+                autocomplete="off"
+                placeholder="Search {{ active_store_name }} catalog..."
+                aria-label="Search products"
+                class="w-full bg-transparent text-sm text-white placeholder:text-white/45 focus:outline-none"
+              >
+              <button
+                type="button"
+                data-search-open
+                class="hidden sm:inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-lg border border-white/12 bg-white/6 px-2.5 py-1 font-mono text-[11px] text-white/60 transition-colors hover:border-price/45 hover:text-price"
+              >
+                Ctrl K
+              </button>
+            </div>
+          </div>
+        {% endif %}
+
+        <div class="flex flex-wrap items-center gap-3.5 pt-1 {% unless settings.show_hero_emblem %}justify-center{% endunless %}">
+          {% if settings.hero_cta_text != blank %}
+            <a
+              href="{{ settings.hero_cta_link | default: '/#products' }}"
+              class="btn-lime inline-flex items-center gap-2.5 rounded-2xl px-6 py-3.5 text-sm font-bold"
+            >
+              <span>{{ settings.hero_cta_text }}</span>
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd"/>
+              </svg>
+            </a>
+          {% endif %}
+
+          {% if settings.hero_secondary_text != blank %}
+            <a
+              href="{{ settings.hero_secondary_link | default: '/#faq' }}"
+              class="btn-ghost inline-flex items-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-semibold"
+            >
+              <span>{{ settings.hero_secondary_text }}</span>
+            </a>
+          {% endif %}
+        </div>
+      </div>
+
+      {% if settings.show_hero_emblem %}
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="emblem-float relative w-full max-w-[350px] sm:max-w-[390px]">
+            <div
+              class="pointer-events-none absolute -inset-8 rounded-[3rem] opacity-60 blur-3xl"
+              style="background: radial-gradient(circle at 22% 20%, color-mix(in srgb, var(--color-price) 48%, transparent), transparent 62%), radial-gradient(circle at 82% 85%, color-mix(in srgb, var(--color-price) 38%, transparent), transparent 58%);"
+              aria-hidden="true"
+            ></div>
+            <div
+              data-tilt-card
+              class="obsidian-card emblem-frame spotlight-surface relative overflow-hidden rounded-[2rem] p-3"
+            >
+              <span class="hud-corner hud-corner-tl" aria-hidden="true"></span>
+              <span class="hud-corner hud-corner-tr" aria-hidden="true"></span>
+              <span class="hud-corner hud-corner-bl" aria-hidden="true"></span>
+              <span class="hud-corner hud-corner-br" aria-hidden="true"></span>
+
+              <div class="relative aspect-square overflow-hidden rounded-[1.45rem] bg-[#040704]">
+                {% if settings.brand_logo %}
+                  <img
+                    src="{{ settings.brand_logo | image_url: width: 800 }}"
+                    alt="{{ active_store_name }}"
+                    width="640"
+                    height="640"
+                    class="size-full object-cover"
+                  >
+                {% elsif store.logoImageUrl %}
+                  <img
+                    src="{{ store.logoImageUrl | image_url: width: 800 }}"
+                    alt="{{ active_store_name }}"
+                    width="640"
+                    height="640"
+                    class="size-full object-cover"
+                  >
+                {% else %}
+                  <img
+                    src="{{ 'brand-logo.jpg' | asset_url }}"
+                    alt="{{ active_store_name }}"
+                    width="640"
+                    height="640"
+                    class="size-full object-cover"
+                  >
+                {% endif %}
+
+                <div class="pointer-events-none absolute top-3.5 left-3.5 flex items-center gap-1.5 rounded-full border border-price/35 bg-black/70 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-price uppercase backdrop-blur-md">
+                  <span class="size-1.5 rounded-full bg-price"></span>
+                  LIVE
+                </div>
+
+                <div
+                  class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/90 via-black/40 to-transparent"
+                  aria-hidden="true"
+                ></div>
+
+                <div class="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 rounded-xl border border-white/14 bg-black/75 px-3.5 py-2.5 backdrop-blur-md">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="beacon-dot shrink-0"></span>
+                    <span class="truncate text-xs font-bold tracking-wide text-white">{{ active_store_name }}</span>
+                  </div>
+                  <span class="shrink-0 rounded-md border border-price/35 bg-price/15 px-2 py-0.5 font-mono text-[10px] font-bold text-price uppercase">
+                    Verified
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+
+    {% if settings.show_stats_bar %}
+      <div class="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3" data-reveal>
+        {% if settings.show_customer_count and store.customerCount > 50 %}
+          <div data-tilt-card class="obsidian-card spotlight-surface rounded-2xl p-5 sm:p-6">
+            <div class="relative z-10 flex items-center justify-between">
+              <div>
+                <p class="text-[11px] font-semibold tracking-[0.12em] text-white/45 uppercase">Trusted Customers</p>
+                <p class="mt-1.5 font-mono text-3xl font-bold text-white" data-count-target="{{ store.customerCount }}">
+                  {{ store.customerCount }}+
+                </p>
+              </div>
+              <div class="flex size-11 items-center justify-center rounded-xl border border-price/35 bg-price/12 text-price shadow-[0_0_20px_-8px_var(--color-price)]">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        {% else %}
+          <div data-tilt-card class="obsidian-card spotlight-surface rounded-2xl p-5 sm:p-6">
+            <div class="relative z-10 flex items-center justify-between">
+              <div>
+                <p class="text-[11px] font-semibold tracking-[0.12em] text-white/45 uppercase">Catalog Items</p>
+                <p class="mt-1.5 font-mono text-3xl font-bold text-white">{{ products.size }}</p>
+              </div>
+              <div class="flex size-11 items-center justify-center rounded-xl border border-price/35 bg-price/12 text-price shadow-[0_0_20px_-8px_var(--color-price)]">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m3.3 7 8.7 5 8.7-5M12 22V12"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+
+        <div data-tilt-card class="obsidian-card spotlight-surface rounded-2xl p-5 sm:p-6">
+          <div class="relative z-10 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] font-semibold tracking-[0.12em] text-white/45 uppercase">{{ settings.stat_delivery_label | default: 'Auto Fulfillment' }}</p>
+              <p class="mt-1.5 font-mono text-3xl font-bold text-price">{{ settings.stat_delivery_value | default: 'Instant' }}</p>
+            </div>
+            <div class="flex size-11 items-center justify-center rounded-xl border border-price/35 bg-price/12 text-price shadow-[0_0_20px_-8px_var(--color-price)]">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div data-tilt-card class="obsidian-card spotlight-surface rounded-2xl p-5 sm:p-6">
+          <div class="relative z-10 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] font-semibold tracking-[0.12em] text-white/45 uppercase">{{ settings.stat_support_label | default: 'Priority Support' }}</p>
+              <p class="mt-1.5 font-mono text-3xl font-bold text-white">{{ settings.stat_support_value | default: '24/7' }}</p>
+            </div>
+            <div class="flex size-11 items-center justify-center rounded-xl border border-price/35 bg-price/12 text-price shadow-[0_0_20px_-8px_var(--color-price)]">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
